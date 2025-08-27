@@ -1,0 +1,205 @@
+* {
+  margin: 0; /*remove a margem padrão de todos os elementos*/
+  padding: 0;/*define o box model para incluir bordas e preenchimento no tamanho total*/
+  box-sizing: border-box; /*define o box model para incluir bordas e preenchimento no tamanho total*/
+}
+
+body
+{
+  background-image: url(/img/tema\ claro.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+p {
+font-family: "inter", sans-serif; /*aplica a fonte Inter aos paragrafos*/
+}
+
+a{
+text-decoration: none; /* remove o sublinado padrao dos links*/
+}
+
+#conteiner {
+width: 100%;
+max-width: 588px;
+margin: 56px auto 0px;
+padding: 0 24px;
+}
+
+/* profile*/
+#profile {
+  text-align: center;
+  padding: 24px;
+}
+
+#profile img {
+  width: 112px;
+}
+
+#profile p {
+  font-weight: 500px;
+  line-height: 24px;
+  margin-top: 8px;
+}
+
+/* switch*/
+#switch{
+  position: relative;
+  width: 64px;
+  margin: 4px auto;
+}
+
+#switch button {
+width: 32px;
+height: 32px;
+background: rgb(34, 29, 29) url(/img/sun.jpg);
+border: 0;
+border-radius: 50%;
+position: absolute;
+top: 50%;
+left: 0;
+z-index: 1;
+transform: translateY(-50%);
+animation: slide-back 0.2s;
+}
+
+
+.light #switch button{
+  animation: slide-in 0.2s forwards;
+  background: white url(/img/moon.jpg) no-repeat center;
+}
+
+#switch button:hover{
+  outline: 8px solid rgba(255, 255, 255, 0.2);
+}
+
+#switch span {
+  display: block;
+  width: 64px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 9999px;  
+}
+
+.light #switch span {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 0,0, 0.5);
+}
+
+.light body
+{
+  background-image: url(/img/tema\ escuro.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* links*/
+ul{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 0;
+}
+
+ul li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(64, 60, 60);
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+ul li a:hover{
+background: rgba(81, 81, 81, 0.2);
+border: 1.5px solid white;
+}
+
+.light ul li a {
+  background: rgba(0, 0,0, 00.5);
+  border: 1px solid rgba(212, 203, 203, 0.751);
+  color: white;
+}
+
+.light ul li a:hover{
+  background: rgba(0, 0,0, 0.02);
+  border: 1.5px solid black;
+}
+
+/*social links*/
+#social-links{
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+  font-size: 24px;
+}
+
+#social-links a {
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transition: background 0,2s;
+  border-radius: 50%;
+}
+
+#social-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.light #social-links a:hover {
+  background: rgba(0, 0,0, 0.1);
+}
+
+footer{
+  padding: 24px 0;
+  text-align:  center;
+  font-size:  14px;
+}
+
+.profile-photo{
+  border-radius: 50%;
+  border: 3px solid #FF5627;
+}
+
+.light .profile-photo{
+  border: 3px solid #4B55EA;
+}
+
+/*estilo para modo claro*/
+.light a, .light p, .light ion-icon{
+  color: black;
+}
+
+/*animation*/
+@keyframes slide-in {
+  from{
+    left:0;
+  }
+  to{
+    left: 50%;
+  }
+} 
+
+@keyframes slide-back{
+  from{
+    left: 50%;
+  }
+  to{
+    left: 0;
+  }
+}
